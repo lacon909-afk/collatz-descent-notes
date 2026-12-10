@@ -1,6 +1,6 @@
-"""Audit the five +4 branches beginning H^4 J H^11 J H^10 J H^6 J H^t J.
+"""Audit all +4 branches beginning H^4 J H^11 J H^10 J H^6 J.
 
-Here 15 <= t <= 19, H = 110, and J = 1110 on the shortcut clock.
+Here H = 110 and J = 1110 on the shortcut clock.
 The hypothesis is that the first coefficient crossing ends at n + 4,
 that there are at least eight J blocks in the growth word, and that the
 growth word is followed by its minimal even tail. The audit proves that
@@ -22,8 +22,8 @@ from collections import Counter
 from fractions import Fraction
 
 
-MIN_START = 1 << 158
-ROOT_GAPS = [(4, 11, 10, 6, gap) for gap in range(15, 20)]
+MIN_START = 3 * (1 << 14) - 5
+ROOT_GAPS = [(4, 11, 10, 6)]
 
 
 def macro_prefix(gaps):
@@ -75,6 +75,7 @@ def main():
     frontier = list(ROOT_GAPS)
     counts = Counter()
     maximum_depth = 0
+    maximum_steps = 0
     for gaps in ROOT_GAPS:
         factor, deficit, p = macro_prefix(gaps)
         modulus = 1 << (p + 1)
@@ -93,6 +94,7 @@ def main():
         shadow = Fraction(deficit - factor, factor)
         steps, minimum = contraction(shadow)
         replay_residue(shadow, steps, minimum)
+        maximum_steps = max(maximum_steps, steps)
         if steps <= p + 1:
             counts["shared prefix"] += 1
             continue
@@ -102,9 +104,10 @@ def main():
         print(f"{gaps}: prefix {p}, witness {steps}, n >= {minimum}, next H run < {cutoff}")
         frontier.extend(gaps + (gap,) for gap in range(cutoff))
 
-    assert counts == {"deficit": 40, "shared prefix": 3, "bounded next H run": 8}
-    assert maximum_depth == 7
-    print(f"Closed all five branches in {sum(counts.values())} nodes: {dict(counts)}")
+    assert counts == {"deficit": 56, "shared prefix": 4, "bounded next H run": 11}
+    assert (maximum_depth, maximum_steps) == (7, 219)
+    print(f"Closed the full fourth-J branch in {sum(counts.values())} nodes: {dict(counts)}")
+    print(f"Descent is guaranteed within {maximum_steps} shortcut steps of crossing.")
 
 
 if __name__ == "__main__":

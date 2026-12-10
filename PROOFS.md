@@ -45,7 +45,7 @@ Suppose a growth word is formed from $H,J$ as above and its minimal even tail fi
 | Beginning of the growth word | Further hypothesis | Maximum shortcut steps after crossing |
 | --- | --- | ---: |
 | $H^4JH^{12}J$ | Any continuation of the growth word over $H,J$ | 111 |
-| $H^4JH^{11}JH^{10}JH^6JH^tJ$, $15\le t\le19$ | At least eight $J$ blocks in total | 219 |
+| $H^4JH^{11}JH^{10}JH^6J$ | At least eight $J$ blocks in total | 219 |
 
 The hypothesis of at least eight blocks in the second row may be used without loss for an actual $n+4$ crossing in this family, since the previous result excludes a first crossing at $n+4$ with at most twenty $J$ blocks.
 
@@ -59,4 +59,18 @@ An actual following run $H^r$ implies $2^{3r}\mid Y_*$. The rational value $E/A-
 
 The checkers follow the rational trajectory and evaluate each candidate contracting word on the actual input $n+4$. If the witness word has multiplier numerator $B$, offset $C'$ and length $g$, the exact criterion is $(2^g-B)n>4B+C'$. This proves the long-gap branches once the shared prefix has at least $g$ bits. The remaining shorter gaps extend the specified block prefix by another $J$, unless it is already terminal. For the 111-step family, each short terminal possibility is checked by the exact equation $\Delta n=C_K-4\cdot2^K$ and, when it yields a candidate, by the actual parities. For the 219-step family every visited prefix ends at or before the seventh $J$, so there is always another $J$ under the stated hypothesis.
 
-The 111-step verifier checks 46 nodes and 58 short terminal possibilities. The 219-step verifier checks 51 nodes and independently verifies the rational-word witnesses by evaluating their integer residue classes. [111-step verifier](checks/q12_shadow_audit.py) · [219-step verifier](checks/collatz_five_gap_shadow_audit.py)
+The 111-step verifier checks 46 nodes and 58 short terminal possibilities. The 219-step verifier covers the entire fourth-$J$ prefix in the table, with 71 nodes. It verifies the rational-word witnesses by evaluating their integer residue classes. [111-step verifier](checks/q12_shadow_audit.py) · [219-step verifier](checks/collatz_five_gap_shadow_audit.py)
+
+## A finite contraction window after a small overshoot
+
+**Claim.** Let $n\ge 2^{158}$, and start counting shortcut steps at a value $v=n+d$ on a real orbit, with $0\le d\le4$. If some prefix of length at most $2777155680644301964114339$ has coefficient smaller than 1, the orbit falls strictly below $n$ by that step.
+
+Suppose a length-$g$ contracting prefix still has every state at least $n$, and let $b$ be its odd count. The all-even case already descends on the first step. Otherwise multiply the actual step ratios. Each odd input $x\ge n$ contributes a factor $1+1/(3x)\le 1+1/(3n)$ in addition to the affine multiplier. Thus a necessary inequality is
+
+$$0<g\ln2-b\ln3\le A+bC,\qquad A=\ln(1+4/n),\quad C=\ln(1+1/(3n)).$$
+
+For each $b$ the smallest possible $g$ is $g_b=\lceil b\log_2 3\rceil$. Write $E_b=g_b\ln2/b-\ln3$. The necessary comparison is $E_b\le C+A/b$. Its right side decreases with $b$. If a denominator $b$ satisfies it, then so does the most recent denominator $q\le b$ that set a strict record for the smallest positive error, since $E_q\le E_b$ and $C+A/b\le C+A/q$. The function $g_b$ increases with $b$. Therefore the first record that satisfies the comparison gives the earliest possible time under this arithmetic condition.
+
+The record fractions are the best one-sided upper approximations of the first kind to $\log_2 3$. The checker enumerates them from the Stern–Brocot bounds $1/1<\log_2 3<2/1$. Between neighbors with unit determinant, every strictly interior fraction has denominator at least the sum of the neighbor denominators. The mediant achieves that minimum. Updating the upper neighbor therefore sets the next upper record. Updating the lower neighbor extends the denominator interval covered by the current upper record. [Hančl–Turek, Theorem 4.5(ii)](https://arxiv.org/pdf/1809.01013#page=9)
+
+At $n=2^{158}$, the checker rejects the first 101 records. The first pair that satisfies the necessary comparison is $(g,b)=(2777155680644301964114340,1752190149218482586763461)$. The comparison only gets stricter as $n$ increases, so the preceding steps are certified for every $n\ge2^{158}$. An independent small check at $n=256$ finds $(46,29)$ by comparing integer powers for every smaller denominator. The remaining arithmetic pairs still need actual orbit realizations, and the theorem is conditional on a contracting prefix occurring. [Verifier](checks/small_overshoot_audit.py)
