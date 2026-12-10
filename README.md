@@ -7,6 +7,7 @@
 - **比起点高 4 的特定分支。** 在上述两种块组成的增长段中，对证明笔记列出的起始模式，若首次累计倍率低于 1 时轨道恰到 $n+4$，则在随后 111 步或 219 步内下降，具体上限取决于模式。
 - **小幅上冲后的条件下降。** 对 $n\ge 2^{158}$，从 $n+d$（$0\le d\le4$）重新计时。若前 2777155680644301964114339 个快捷步内出现累计倍率低于 1 的前缀，轨道就在该步或更早降到 $n$ 以下。这个有限窗口由单侧连分数证书给出。
 - **逆前驱筛。** 对访问 $n+4$ 的候选，十层奇到奇逆推在两条基余类中给出 1,191 个模 $3^{10}$ 的较小起点合流证书。另一构造给出任意长的真实有限轨段，避开深度至多 24 的指定小源筛。对允许任意拼接的块族，该筛首次在深度 25 有命中。详见 [逆前驱筛笔记](INVERSE-SIEVES.md)。
+- **越线前的奇步数下界。** 两个指定增长前缀和三个二进余类若要在首次倍率越线时到达 $n+4$，此前须有至少 $10^{37}$ 至 $10^{61}$ 量级的奇步，具体下界取决于前缀。真实前缀的截距与单侧逼近证书共同给出这些下界。详见 [越线长度笔记](CROSSING-LENGTH.md)。
 
 这些结论覆盖指定的已实现奇偶序列。一般起点是否必然下降，以及未出现首次倍率越线的轨道，仍是开放问题。阶段性证明和复算由 AI 辅助完成。
 
@@ -21,10 +22,11 @@ python checks/q12_shadow_audit.py
 python checks/collatz_five_gap_shadow_audit.py
 python checks/small_overshoot_audit.py
 python checks/inverse_sieves_audit.py
+python checks/crossing_length_audit.py
 ```
 
 完整命题、解析证明与外部定理依赖见 [Proof notes](PROOFS.md)。
 
 ## English summary
 
-These notes study strict descent for specified families under the shortcut Collatz map. They cover a repeated parity word followed by an even tail, growth words over `110` and `1110` with at most twenty copies of `1110`, particular delayed-descent branches ending at $n+4$ at first coefficient crossing, and a conditional contraction window for a small overshoot. The inverse-sieve note adds smaller-source certificates for some $n+4$ cases and arbitrarily long finite trajectories that avoid a specified bounded-depth screen. Exact-arithmetic scripts check the finite parts of the proofs.
+These notes study strict descent for specified families under the shortcut Collatz map. They cover a repeated parity word followed by an even tail, growth words over `110` and `1110` with at most twenty copies of `1110`, particular delayed-descent branches ending at $n+4$ at first coefficient crossing, and a conditional contraction window for a small overshoot. Further notes give smaller-source certificates, arbitrarily long finite trajectories that avoid a specified bounded-depth screen, and lower bounds on the number of odd inputs before some $n+4$ crossings. Exact-arithmetic scripts check the finite parts of the proofs.
