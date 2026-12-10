@@ -1,0 +1,26 @@
+# Collatz descent notes · 冰雹猜想阶段性研究
+
+这里整理了三组关于真实正整数轨道的严格下降结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
+
+- **重复奇偶模式。** 若轨道先完整重复同一个非空奇偶模式至少两遍，再只走偶步直到累计倍率首次低于 1，那么同一步的轨道值严格小于起点。模式长度、排列和重复次数都没有上界。
+- **有界数量的插入块。** 若增长段由 `110` 和 `1110` 任意拼接，`1110` 至多出现 20 次，且实际轨道随后只走偶步直到累计倍率首次低于 1，那么同一步严格下降。`110` 的个数没有上界。
+- **比起点高 4 的特定分支。** 在上述两种块组成的增长段中，对证明笔记列出的起始模式，若首次累计倍率低于 1 时轨道恰到 $n+4$，则在随后 111 步或 219 步内下降，具体上限取决于模式。
+
+这些结论覆盖指定的已实现奇偶序列。一般起点是否必然下降，以及未出现首次倍率越线的轨道，仍是开放问题。阶段性证明和复算由 AI 辅助完成。
+
+## 复算
+
+需要 Python 3.8 或更新版本，只用标准库。请用普通模式运行，复算条件通过 `assert` 检查。
+
+```sh
+python checks/binary_repeated_prefix_audit.py
+python checks/fixed_insertions_batch_audit.py
+python checks/q12_shadow_audit.py
+python checks/collatz_five_gap_shadow_audit.py
+```
+
+完整命题、解析证明与外部定理依赖见 [Proof notes](PROOFS.md)。
+
+## English summary
+
+These notes study strict descent for specified families under the shortcut Collatz map. They cover a repeated parity word followed by an even tail, growth words over `110` and `1110` with at most twenty copies of `1110`, and particular delayed-descent branches ending at $n+4$ at first coefficient crossing. Exact-arithmetic scripts check the finite parts of the proofs.
