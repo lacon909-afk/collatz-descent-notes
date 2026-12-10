@@ -1,11 +1,12 @@
 # Collatz descent notes · 冰雹猜想阶段性研究
 
-这里整理了三组关于真实正整数轨道的严格下降结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
+这里整理了关于真实正整数轨道的严格下降、合流和有限筛选结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
 
 - **重复奇偶模式。** 若轨道先完整重复同一个非空奇偶模式至少两遍，再只走偶步直到累计倍率首次低于 1，那么同一步的轨道值严格小于起点。模式长度、排列和重复次数都没有上界。
 - **有界数量的插入块。** 若增长段由 `110` 和 `1110` 任意拼接，`1110` 至多出现 20 次，且实际轨道随后只走偶步直到累计倍率首次低于 1，那么同一步严格下降。`110` 的个数没有上界。
 - **比起点高 4 的特定分支。** 在上述两种块组成的增长段中，对证明笔记列出的起始模式，若首次累计倍率低于 1 时轨道恰到 $n+4$，则在随后 111 步或 219 步内下降，具体上限取决于模式。
 - **小幅上冲后的条件下降。** 对 $n\ge 2^{158}$，从 $n+d$（$0\le d\le4$）重新计时。若前 2777155680644301964114339 个快捷步内出现累计倍率低于 1 的前缀，轨道就在该步或更早降到 $n$ 以下。这个有限窗口由单侧连分数证书给出。
+- **逆前驱筛。** 对访问 $n+4$ 的候选，十层奇到奇逆推在两条基余类中给出 1,191 个模 $3^{10}$ 的较小起点合流证书。另一构造给出任意长的真实有限轨段，避开深度至多 24 的指定小源筛。对允许任意拼接的块族，该筛首次在深度 25 有命中。详见 [逆前驱筛笔记](INVERSE-SIEVES.md)。
 
 这些结论覆盖指定的已实现奇偶序列。一般起点是否必然下降，以及未出现首次倍率越线的轨道，仍是开放问题。阶段性证明和复算由 AI 辅助完成。
 
@@ -19,10 +20,11 @@ python checks/fixed_insertions_batch_audit.py
 python checks/q12_shadow_audit.py
 python checks/collatz_five_gap_shadow_audit.py
 python checks/small_overshoot_audit.py
+python checks/inverse_sieves_audit.py
 ```
 
 完整命题、解析证明与外部定理依赖见 [Proof notes](PROOFS.md)。
 
 ## English summary
 
-These notes study strict descent for specified families under the shortcut Collatz map. They cover a repeated parity word followed by an even tail, growth words over `110` and `1110` with at most twenty copies of `1110`, particular delayed-descent branches ending at $n+4$ at first coefficient crossing, and a conditional contraction window for a small overshoot. Exact-arithmetic scripts check the finite parts of the proofs.
+These notes study strict descent for specified families under the shortcut Collatz map. They cover a repeated parity word followed by an even tail, growth words over `110` and `1110` with at most twenty copies of `1110`, particular delayed-descent branches ending at $n+4$ at first coefficient crossing, and a conditional contraction window for a small overshoot. The inverse-sieve note adds smaller-source certificates for some $n+4$ cases and arbitrarily long finite trajectories that avoid a specified bounded-depth screen. Exact-arithmetic scripts check the finite parts of the proofs.
