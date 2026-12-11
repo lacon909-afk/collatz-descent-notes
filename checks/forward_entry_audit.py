@@ -7,7 +7,7 @@ from entry_inverse_audit import MINIMUM_START
 
 
 MAX_STEPS = 30
-MAX_TAIL = 10
+MAX_TAIL = 16
 
 
 def orbit(start, steps):
@@ -121,7 +121,7 @@ def main():
     assert 175 not in control[:27] and control[27] == 175
 
     combinations, integer_roots = tail_candidates(MAX_TAIL)
-    assert sum(combinations) == 1493 and len(integer_roots) == 6
+    assert sum(combinations) == 142706 and len(integer_roots) == 9
     assert all(quotient < 0 for _, _, quotient in integer_roots)
     print(f"No entries before first descent in {args.steps} shortcut steps.")
     print("Nonempty prefixes by step:", ", ".join(map(str, kept[1:])))
