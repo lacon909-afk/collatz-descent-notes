@@ -12,6 +12,7 @@
 - **四个偏移的步数下界。** 采用 Oliveira e Silva (2010) 表 7 中一条首降纪录，任意 $n\ge28$ 在首次严格下穿前若能到达 $n+1$ 至 $n+4$ 中任一点，至少需要 10,439,860,591 个快捷步，其中至少有 6,586,818,670 个奇输入。对 $n\ge2^{60}$ 的证明独立于该表。详见 [最优相对间隔与步数下界](ADJACENT-GAPS.md)。只采用 1999 年表 4 的 [较短时限证明](OFFSET-CLOCK.md) 也保留供复算。
 - **下穿前的最优相对间隔。** 若 $n\ge2^{60}$，尚未严格下穿且上述两个门槛中至少一个尚未达到，则当前值至少高出起点 110,358,067。这里从第一个快捷步算起。一般相邻分数给出仿射下界，并有无穷多个真实起点取等。详见 [一般定理与取等构造](ADJACENT-GAPS.md#一般形式)。
 - **更高起点的步数下界。** 若 $n\ge2^{67}$，首次严格下穿前到达 $n+1$ 至 $n+4$ 中任一点至少需要 114,208,327,604 个快捷步和 72,057,431,991 个奇输入。这项证明不使用外部首降纪录。对全程不低于 $2^{67}$ 且终点不低于起点的非空轨段，只要上述两项中有一项未达门槛，终点就至少高出起点 680,645,784。详见 [整块估计和间隔证明](HIGH-SEGMENTS.md)。
+- **任意两点的间隔。** 若全程不低于 $2^{67}$，且快捷步数小于 114,208,327,604 或奇输入数小于 72,057,431,991，则任意两个不同时刻的值至少相差 50,209,382，允许中间下降和任意长度的偶尾。另给出 $2^{60}$ 这一档的结果，以及窄区间访问次数和所有状态的倒数和上界。详见 [双侧间隔证明](TWO-SIDED.md)。
 - **特定余类的独立复算。** 单用本仓库的计算，对 $n\ge28$ 且 $n\equiv3\pmod{12}$，首次下穿前若能到达 $n+4$，至少需要 $\max\{301994,v_2(n+1)+31\}$ 个快捷步。在前 524,288 步中，这套独立筛选仅留下第 301,994 步、190,537 个奇输入。允许先下穿时，最早入口是 $171$ 的第 27 步。详见 [起点上界与独立复算](INVERSE-SIEVES.md#从原起点到入口的最早时刻)。
 - **任意晚的偏移访问。** 在任意 $2^{64}$ 个连续正整数中，首次严格下穿前曾到达 $n+1$ 至 $n+4$ 中任一点的起点 $n\ge28$ 占整个区间不到 0.15%。对任意有限偏移集合还有随区间长度和集合大小变化的一致上界。详见 [偏移访问计数](OFFSET-COUNTS.md)。
 - **预定逆深的局限。** 对任意固定逆深，可构造无穷多个真实轨段，使从 $n+4$ 开始的前七个目标均无该深度内的较小奇源。详见 [有限深度的入口轨段](INVERSE-SIEVES.md#任意预定逆深都能避开的入口轨段)。
@@ -41,6 +42,7 @@ python checks/offset_counts_audit.py
 python checks/offset_clock_audit.py
 python checks/adjacent_gaps_audit.py
 python checks/high_segments_audit.py
+python checks/two_sided_audit.py
 python checks/entry_tail_audit.py
 python checks/anchor_inverse_audit.py
 python checks/crossing_length_audit.py
@@ -53,6 +55,8 @@ python checks/crossing_length_audit.py
 ## English summary
 
 For $n\ge2^{67}$, a [finite-segment estimate](HIGH-SEGMENTS.md) raises the lower bounds for visits to offsets 1 through 4 before strict descent to 114,208,327,604 shortcut steps and 72,057,431,991 odd inputs, without importing stopping-time records.
+
+The [two-sided bounds](TWO-SIDED.md) apply to any segment staying above the specified floor, even when its last value is lower than its first. They bound pairwise separation, visits to short intervals and the sum of reciprocals including both endpoints.
 
 Combining a published stopping-time record of Oliveira e Silva (2010, Table 7) with a [sharp pre-descent gap](ADJACENT-GAPS.md), any visit from $n\ge28$ to one of $n+1,\ldots,n+4$ before strict descent requires at least 10,439,860,591 shortcut steps and 6,586,818,670 odd inputs. For $n\ge2^{60}$ the argument is independent of that table. Separately, [offset counts](OFFSET-COUNTS.md) bound the number of starts that reach any of a prescribed set of positive offsets before descent, with no time limit.
 
