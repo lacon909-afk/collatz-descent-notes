@@ -1,8 +1,9 @@
 """Bound a visit to n + 4 by the fractional logs of the odd inputs."""
 
+import argparse
 from math import ceil, floor, isqrt
 
-from entry_clock_audit import NATIVE_RESULTS
+from entry_clock_audit import NATIVE_RESULTS, check_orbits_native, start_bound
 from small_overshoot_audit import log_bounds
 
 
@@ -63,6 +64,10 @@ def reciprocal_sums(odd_counts, lower, upper):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--native", action="store_true",
+                        help="also replay every compatible start up to the smaller remaining bound")
+    args = parser.parse_args()
     lower, upper = log_ratio_interval()
     pairs = list(possible_clocks(lower, upper))
     assert len(pairs) == 6
@@ -77,7 +82,25 @@ def main():
         if bound >= START_FLOOR:
             survivors.append((clock, odd_count, bound))
     assert survivors == [(301994, 190537, 711187546101), (427737, 269872, 17424305025)]
-    print("Only two necessary clock/count pairs remain through step 524,288.")
+    print("The phase estimate leaves two pairs before the extended replay.")
+    if not args.native:
+        print("Use --native to check the start range and exclude step 427,737.")
+        return
+    bound = min(row[2] for row in survivors)
+    assert start_bound(BASE_CLOCK, quadratic=True) == START_FLOOR - 1 < bound
+    replay = check_orbits_native(LIMIT, bound)
+    assert replay == (1_452_025_416, (547, 12_235_060_455), 0, None)
+    count, (clock, start), _, _ = replay
+    x = start
+    for _ in range(clock - 1):
+        x = (3 * x + 1) // 2 if x % 2 else x // 2
+        assert x >= start and x != start + 4
+    assert x == 21_481_339_826 and x // 2 == 10_740_669_913 < start
+    first = bound + 1 + (3 - (bound + 1)) % 12
+    assert first == 17_424_305_031
+    assert [row for row in survivors if row[2] >= first] == [(301994, 190537, 711187546101)]
+    print(f"{count:,} starts checked through n={bound:,}. All descended without a visit.")
+    print("The local sieve alone leaves (301994, 190537). See OFFSET-CLOCK.md for the record-based exclusion.")
 
 
 if __name__ == "__main__":

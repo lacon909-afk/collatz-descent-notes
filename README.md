@@ -9,12 +9,14 @@
 - **逆前驱筛。** 对访问 $n+4$ 的候选，十层奇到奇逆推在两条基余类中给出 1,191 个模 $3^{10}$ 的较小起点合流证书。另一构造给出任意长的真实有限轨段，避开深度至多 24 的指定小源筛。对允许任意拼接的块族，该筛首次在深度 25 有命中。详见 [逆前驱筛笔记](INVERSE-SIEVES.md)。
 - **入口两点筛。** 对 $n\ge28$ 的奇三倍数，从 $n+4$ 及其下一点逆推，至多 12 组便在模 $3^{12}$ 的 177,147 个候选余类中覆盖 73,045 个。这里的合流允许结束于偶点。详见 [入口两点筛](INVERSE-SIEVES.md#对任意足够大的奇三倍数检查入口和下一步)。
 - **22 步联合筛。** 若原轨道实际到达 $n+4$，从这里再走 22 个快捷步，结合直接下降、较小源合流与入口三进筛，剩余约 3.05628% 的 $n\equiv3\pmod{12}$ 候选余类。详见 [联合筛与复算](INVERSE-SIEVES.md#从入口再走-22-个快捷步的联合筛)。
-- **实际到达入口的时刻。** 对 $n\ge28$ 且 $n\equiv3\pmod{12}$，首次下穿前若能到达 $n+4$，至少需要 $\max\{301994,v_2(n+1)+31\}$ 个快捷步。在前 524,288 步中，只有第 301,994 和第 427,737 步仍满足必要条件。允许先下穿时，最早入口是 $171$ 的第 27 步。详见 [起点上界与独立复算](INVERSE-SIEVES.md#从原起点到入口的最早时刻)。
+- **四个偏移的步数下界。** 采用 Oliveira e Silva (1999) 表 4 的首降纪录，任意 $n\ge28$ 在首次严格下穿前若能到达 $n+1$ 至 $n+4$ 中任一点，至少需要 630,138,897 个快捷步，其中至少有 397,573,379 个奇输入。对 $n\ge3\cdot2^{53}$ 的证明独立于该表。详见 [步数下界与外部依赖](OFFSET-CLOCK.md)。
+- **特定余类的独立复算。** 单用本仓库的计算，对 $n\ge28$ 且 $n\equiv3\pmod{12}$，首次下穿前若能到达 $n+4$，至少需要 $\max\{301994,v_2(n+1)+31\}$ 个快捷步。在前 524,288 步中，这套独立筛选仅留下第 301,994 步、190,537 个奇输入。允许先下穿时，最早入口是 $171$ 的第 27 步。详见 [起点上界与独立复算](INVERSE-SIEVES.md#从原起点到入口的最早时刻)。
+- **任意晚的偏移访问。** 在任意 $2^{64}$ 个连续正整数中，首次严格下穿前曾到达 $n+1$ 至 $n+4$ 中任一点的起点 $n\ge28$ 占整个区间不到 0.15%。对任意有限偏移集合还有随区间长度和集合大小变化的一致上界。详见 [偏移访问计数](OFFSET-COUNTS.md)。
 - **预定逆深的局限。** 对任意固定逆深，可构造无穷多个真实轨段，使从 $n+4$ 开始的前七个目标均无该深度内的较小奇源。详见 [有限深度的入口轨段](INVERSE-SIEVES.md#任意预定逆深都能避开的入口轨段)。
 - **提前合流。** 在四个指定二进余类上，从 $n+4$ 起可在第 171、182、209 或 217 步给出较小起点的精确合流证书。短词恒等式只需要固定合流前的奇偶位。详见 [提前合流的余类与复算](INVERSE-SIEVES.md#直接在较短的快捷轨段上检验)。
 - **越线前的奇步数下界。** 若轨道在首次倍率越线时到达 $n+4$，对两个指定增长前缀，核验所得下界分别约为 $7.92\times10^{41}$ 和 $1.20\times10^{60}$ 个奇步。三个指定二进余类的共同下界约为 $9.24\times10^{60}$。复算使用真实前缀的截距、起点余类和单侧逼近。详见 [越线长度笔记](CROSSING-LENGTH.md)。
 
-这些结论覆盖指定的已实现奇偶序列。一般起点是否必然下降，以及未出现首次倍率越线的轨道，仍是开放问题。阶段性证明和复算由 AI 辅助完成。
+这些结论涉及特定轨段、有限排除和起点计数。一般起点是否必然下降仍是开放问题。阶段性证明和复算由 AI 辅助完成。
 
 ## 复算
 
@@ -33,6 +35,8 @@ python checks/short_prefix_audit.py
 python checks/forward_entry_audit.py
 python checks/entry_clock_audit.py
 python checks/entry_phase_audit.py
+python checks/offset_counts_audit.py
+python checks/offset_clock_audit.py
 python checks/entry_tail_audit.py
 python checks/anchor_inverse_audit.py
 python checks/crossing_length_audit.py
@@ -40,8 +44,10 @@ python checks/crossing_length_audit.py
 
 完整命题、解析证明与外部定理依赖见 [Proof notes](PROOFS.md)。
 
-完整的 262,144 步入口复算用 `python checks/entry_clock_audit.py --native --steps 262144`，需要 `g++`。
+用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+Combining the published stopping-time records of Oliveira e Silva (1999, Table 4) with an elementary [clock bound](OFFSET-CLOCK.md), any visit from $n\ge28$ to one of $n+1,\ldots,n+4$ before strict descent requires at least 630,138,897 shortcut steps. For $n\ge3\cdot2^{53}$ the argument is independent of that table. Separately, [offset counts](OFFSET-COUNTS.md) bound the number of starts that reach any of a prescribed set of positive offsets before descent, with no time limit.
 
 These notes study strict descent for specified families under the shortcut Collatz map. They cover a repeated parity word followed by an even tail, growth words over `110` and `1110` with at most twenty copies of `1110`, particular delayed-descent branches ending at $n+4$ at first coefficient crossing, and a conditional contraction window for a small overshoot. Further notes give smaller-source certificates, arbitrarily long finite trajectories that avoid a specified bounded-depth screen, and lower bounds on the number of odd inputs before some $n+4$ crossings. Exact-arithmetic scripts check the finite parts of the proofs.
