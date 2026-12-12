@@ -14,9 +14,9 @@ M = 3**D
 BASE = 4**(L+N)
 SCALE = BASE * 3**N
 DATA = (
-    (7_435_082_747, 13_581_056_558, 153636244,
+    (7_435_082_747, 13_581_056_558, 154307631,
      (2, 2, 2, 3, 4, 7, 21, 36, 61, 108, 180, 330, 585)),
-    (15_257_926_651, 27_870_404_645, 153172858,
+    (15_257_926_651, 27_870_404_645, 153844245,
      (2, 2, 2, 3, 4, 10, 21, 39, 58, 101, 177, 320, 561)),
 )
 
@@ -88,13 +88,20 @@ def certify(r, y, expected, sizes):
                 value, hit = risk((z + (a << (34+j))) % M, 0, j)
                 crossed[a] = hit
                 cost[a] = min(SCALE, cost[a]+value)
-    low = 1 - Fraction(sum(cost), M*SCALE) - Fraction(11, 2**(J+1))
+    offset = sum(Fraction(1 << ((3**a).bit_length()-1), 3**(a+1))
+                 for a in range(22))
+    assert offset == Fraction(170650623101, A) < Fraction(11, 2)
+    for j, labels in enumerate(levels):
+        assert all(0 < Fraction(y*P, A) * 2**j - z <= offset * 2**j
+                   for z in labels)
+    low = 1 - Fraction(sum(cost), M*SCALE) - Fraction(11, 2**(J+2))
     high = Fraction(M-sum(crossed), M)
     assert low * 10**9 // 1 == expected
     assert M-sum(crossed) == 1185
     assert Fraction(153, 1000) < low <= high < Fraction(181, 1000)
     print("r =", r, "lower bound rounded down in billionths:", expected)
     print("residues without a known crossing:", M-sum(crossed), "out of", M)
+    return low
 
 
 if __name__ == "__main__":

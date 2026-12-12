@@ -9,6 +9,7 @@
 - **逆前驱筛。** 对访问 $n+4$ 的候选，十层奇到奇逆推在两条基余类中给出 1,191 个模 $3^{10}$ 的较小起点合流证书。另一构造给出任意长的真实有限轨段，避开深度至多 24 的指定小源筛。对允许任意拼接的块族，该筛首次在深度 25 有命中。详见 [逆前驱筛笔记](INVERSE-SIEVES.md)。
 - **相差 4 的奇数同步合流。** 设 $x>1$ 为奇数，从 $x$ 到合流时的奇点都不低于 $x$。若 $x$ 和 $x+4$ 走相同次数的奇到奇映射后相遇，至少需 22 步。恰好 22 步的起点有五个模 $2^{35}$ 的余类。在其中一个子类上，逆查 23 个奇点各 23 层，只有最后一点的第 23 层有更小的奇源。详见 [最短合流时间与唯一较小奇源](ODD-MEETINGS.md)。
 - **快捷步合流与最小祖先。** 对奇数 $x>1$，若从 $x$ 出发直到与 $x+4$ 同步合流都不低于 $x$，则最早在第 34 个快捷步合流，恰有五个模 $2^{34}$ 的余类。其中两类各有超过 15.3% 的起点满足一项更强的条件。即使允许任意晚到达，$x$ 和 $x+4$ 仍是能到达共同终点的最小两个不同正整数。详见 [五类起点与相对自然密度](SHORTCUT-MEETINGS.md)。
+- **合流后的排名。** 在这两类中，从合流点 $q$ 再走一个奇步就可能出现更小的祖先。指定任意固定长度的连续奇输入再接一个偶输入，仍有超过 15.3% 的类内参数保持前两名。再接第二个偶输入，则 $(q-1)/2<x$ 必能到达该目标。详见[合流之后的最小祖先](AFTER-MEETING.md)。
 - **入口两点筛。** 对 $n\ge28$ 的奇三倍数，从 $n+4$ 及其下一点逆推，至多 12 组便在模 $3^{12}$ 的 177,147 个候选余类中覆盖 73,045 个。这里的合流允许结束于偶点。详见 [入口两点筛](INVERSE-SIEVES.md#对任意足够大的奇三倍数检查入口和下一步)。
 - **22 步联合筛。** 若原轨道实际到达 $n+4$，从这里再走 22 个快捷步，结合直接下降、较小源合流与入口三进筛，剩余约 3.05628% 的 $n\equiv3\pmod{12}$ 候选余类。详见 [联合筛与复算](INVERSE-SIEVES.md#从入口再走-22-个快捷步的联合筛)。
 - **四个偏移的步数下界。** 采用 Oliveira e Silva (2010) 表 7 中一条首降纪录，任意 $n\ge28$ 在首次严格下穿前若能到达 $n+1$ 至 $n+4$ 中任一点，至少需要 10,439,860,591 个快捷步，其中至少有 6,586,818,670 个奇输入。对 $n\ge2^{60}$ 的证明独立于该表。详见 [最优相对间隔与步数下界](ADJACENT-GAPS.md)。只采用 1999 年表 4 的 [较短时限证明](OFFSET-CLOCK.md) 也保留供复算。
@@ -38,6 +39,7 @@ python checks/first_odd_meeting_audit.py
 python checks/unique_source_audit.py
 python checks/shortcut_meetings_audit.py
 python checks/shortcut_rank_audit.py
+python checks/rank_after_meeting_audit.py
 python checks/earlier_source_audit.py
 python checks/entry_inverse_audit.py
 python checks/short_prefix_audit.py
@@ -59,6 +61,8 @@ python checks/crossing_length_audit.py
 用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+The [ranks after a meeting](AFTER-MEETING.md) can change in one odd step. In each of the two classes studied, prescribe any fixed positive number of consecutive odd inputs from the meeting point followed by an even input. More than 15.3% of starts with this prefix retain the two ranks throughout. A second consecutive even input always gives a target with a smaller ancestor.
 
 For odd $x>1$, the [earliest synchronous shortcut meeting](SHORTCUT-MEETINGS.md) of $x$ and $x+4$ occurs after 34 steps if the orbit of $x$ stays at or above $x$ through the meeting. Exactly five residue classes modulo $2^{34}$ attain this minimum. In each of two classes, the starts for which $x$ and $x+4$ are the two least distinct positive ancestors of the meeting point have relative natural density greater than 15.3%. Ancestors may arrive at any time.
 
