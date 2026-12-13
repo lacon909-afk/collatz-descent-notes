@@ -4,6 +4,7 @@
 
 - **重复奇偶模式。** 若轨道先完整重复同一个非空奇偶模式至少两遍，再只走偶步直到累计倍率首次低于 1，那么同一步的轨道值严格小于起点。模式长度、排列和重复次数都没有上界。
 - **有界数量的插入块。** 若增长段由 `110` 和 `1110` 任意拼接，`1110` 至多出现 20 次，且实际轨道随后只走偶步直到累计倍率首次低于 1，那么同一步严格下降。`110` 的个数没有上界。
+- **切换次数随起点增长。** 对同一类增长词，给定任意 $C>0$，若两种块之间切换至多 $C\log_2 n$ 次，则对充分大的起点 $n$，首次累计倍率低于 1 时必已严格下降。[固定串数引理与证明](RUN-SUBSPACE.md) 使用经典子空间定理，未给出具体起算点。
 - **对数逼近与块数下界。** 在同一增长段中放开两种块的数量限制。若 $n\ge2^{158}$ 且首次倍率低于 1 时恰好到达 $n+4$，则 `110` 和 `1110` 分别至少出现 607 和 1,841 次，两种块至少切换 897 次。[证明与整数证书](LOG-GAPS.md) 另列出采用曲线周期域定理得到的渐近推论。
 - **比起点高 4 的特定分支。** 在上述两种块组成的增长段中，对证明笔记列出的起始模式，若首次累计倍率低于 1 时轨道恰到 $n+4$，则在随后 111 步或 219 步内下降，具体上限取决于模式。
 - **小幅上冲后的条件下降。** 对 $n\ge 2^{158}$，从 $n+d$（$0\le d\le4$）重新计时。若前 2777155680644301964114339 个快捷步内出现累计倍率低于 1 的前缀，轨道就在该步或更早降到 $n$ 以下。这个有限窗口由单侧连分数证书给出。
@@ -42,6 +43,7 @@ python checks/shortcut_meetings_audit.py
 python checks/shortcut_rank_audit.py
 python checks/rank_after_meeting_audit.py
 python checks/log_gap_audit.py
+python checks/run_subspace_audit.py
 python checks/earlier_source_audit.py
 python checks/entry_inverse_audit.py
 python checks/short_prefix_audit.py
@@ -63,6 +65,8 @@ python checks/crossing_length_audit.py
 用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+For any fixed $C>0$, growth words built from `110` and `1110` with at most $C\log_2 n$ switches give strict descent at the first coefficient crossing after an even tail, for sufficiently large starts $n$. The [proof using the classical subspace theorem](RUN-SUBSPACE.md) gives no explicit threshold.
 
 For starts at least $2^{158}$, consider a growth word built from `110` and `1110` followed by the shortest even tail to the first coefficient crossing. If the crossing ends at $n+4$, the word must contain at least 607 and 1,841 copies respectively, with at least 897 switches between the two types. The [logarithmic gap certificate](LOG-GAPS.md) separates these numerical bounds from a conditional application of the irrationality exponent for ratios of curve periods.
 
