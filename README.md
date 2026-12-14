@@ -2,6 +2,7 @@
 
 这里整理了关于真实正整数轨道的严格下降、合流和有限筛选结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
 
+- **首次越线的截距上界。** 若累计倍率首次低于 1 时轨道仍不低于起点，把此时的值写成 $3^q(n+W/3)/2^K$，其中 $q$ 是前 $K$ 步的奇输入数。沿 $q\to\infty$ 的此类轨段，$\limsup W/q<0.694852$。另接受第 382 组的曲线周期域声明可得 $<0.603654$。[加权相位证明](WEIGHTED-PHASE.md) 允许状态重复，并给出不依赖这两项渐近估计的有限窗口不等式。
 - **重复奇偶模式。** 若轨道先完整重复同一个非空奇偶模式至少两遍，再只走偶步直到累计倍率首次低于 1，那么同一步的轨道值严格小于起点。模式长度、排列和重复次数都没有上界。
 - **有界数量的插入块。** 若增长段由 `110` 和 `1110` 任意拼接，`1110` 至多出现 20 次，且实际轨道随后只走偶步直到累计倍率首次低于 1，那么同一步严格下降。`110` 的个数没有上界。
 - **任意奇偶排列的切换下界。** 在累计倍率首次低于 1 的时刻，若轨道仍不低于起点 $n$，则对 $\ln\ln n\ge10000$ 的起点，输入的奇偶切换次数超过 $0.0275\ln n\,\ln\ln n$。这一充分门槛极大。[逐位切换证明](PARITY-SWITCHES.md) 另列出经典结果和采用新周期域声明时的渐近系数。
@@ -47,6 +48,7 @@ python checks/rank_after_meeting_audit.py
 python checks/log_gap_audit.py
 python checks/paired_blocks.py
 python checks/paired_blocks_replay.py
+python checks/weighted_phase.py
 python checks/run_subspace_audit.py
 python checks/switch_constants.py
 python checks/earlier_source_audit.py
@@ -70,6 +72,8 @@ python checks/crossing_length_audit.py
 用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+At a first coefficient crossing with no strict descent, write $x_K=3^q(n+W/3)/2^K$, where $q$ counts odd inputs. The [weighted phase bound](WEIGHTED-PHASE.md) gives $\limsup W/q<0.694852$ as $q$ grows, including repeated states. Assuming the curve-period approximation statement in OpenAI's group 382 improves the bound to $0.603654$. The note also gives a finite window inequality independent of both asymptotic inputs.
 
 Suppose the orbit is still at or above its starting value at the first coefficient crossing. With no restriction on the parity word, [parity changes](PARITY-SWITCHES.md) exceed $0.0275\ln n\,\ln\ln n$ when $\ln\ln n\ge10000$. For growth words built from `110` and `1110` followed by the shortest even tail to the crossing, [changes of block type](BLOCK-SWITCHES.md) number at least $0.06\ln n\,\ln\ln n$ when $\ln\ln n\ge3603$. Both thresholds are extremely large. A [qualitative proof](RUN-SUBSPACE.md) uses the classical subspace theorem.
 
