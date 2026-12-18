@@ -2,6 +2,7 @@
 
 这里整理了关于真实正整数轨道的严格下降、合流和有限筛选结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
 
+- **首次收缩的奇步数和总步数。** 对起点 $n\ge N$，在奇步数 $q\le64\lfloor\sqrt N\rfloor$ 范围内，若首次倍率低于 1 时仍未下降，则 $N=2^{71}$ 和 $2^{158}$ 两档分别只剩 584 和 586 对可能的步数。[有限筛选证明与逐行表](CROSSING-PAIRS.md) 允许重复状态。每一对的可实现性仍需另证。
 - **任意一次倍率收缩。** 只要轨道始终不低于起点 $n$，在累计倍率低于 1 的任意时刻，取此前每次奇输入 $y$ 的 $n/y$ 的平均值，重复照计。沿 $n\to\infty$ 的此类轨段，其上极限小于 0.694852。另接受第 382 组声明可得小于 0.603654。[分块证明](LATE-CONTRACTION.md) 也给出累计对数修正的上界。
 - **连续奇步的段数。** 若累计倍率首次低于 1 时轨道仍不低于起点，$n\ge2^{71}$ 时至少有 109 段连续奇步，$n\ge2^{158}$ 时至少有 240 段。若终点严格高于起点，两档分别至少为 110、241 段。[奇数串下界与整数证书](ODD-RUNS.md) 允许任意奇偶排列，使用 Rhin 的显式估计。
 - **首次越线的截距上界。** 若累计倍率首次低于 1 时轨道仍不低于起点，把此时的值写成 $3^q(n+W/3)/2^K$，其中 $q$ 是前 $K$ 步的奇输入数。沿 $q\to\infty$ 的此类轨段，$\limsup W/q<0.694852$。另接受第 382 组的曲线周期域声明可得 $<0.603654$。[加权相位证明](WEIGHTED-PHASE.md) 允许状态重复，并给出不依赖这两项渐近估计的有限窗口不等式。
@@ -52,6 +53,7 @@ python checks/paired_blocks.py
 python checks/paired_blocks_replay.py
 python checks/weighted_phase.py
 python checks/late_contraction.py
+python checks/crossing_pairs.py --check-table
 python checks/odd_runs.py
 python checks/run_subspace_audit.py
 python checks/switch_constants.py
@@ -76,6 +78,8 @@ python checks/crossing_length_audit.py
 用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+For starts $n\ge N$ with at most $64\lfloor\sqrt N\rfloor$ odd inputs at a first coefficient crossing without strict descent, a [finite sieve](CROSSING-PAIRS.md) leaves 584 candidate pairs of odd and total step counts for $N=2^{71}$ and 586 for $N=2^{158}$. The table allows repeated states. Realizability of the surviving pairs remains open.
 
 At [any coefficient contraction before strict descent](LATE-CONTRACTION.md), average $n/y$ over all preceding odd inputs $y$, counting repetitions. As the starting value $n$ tends to infinity, the limsup of this average is below 0.694852. Assuming the curve-period approximation statement in OpenAI's group 382 lowers the bound to 0.603654. The estimate also controls the accumulated logarithmic correction.
 
