@@ -2,6 +2,7 @@
 
 这里整理了关于真实正整数轨道的严格下降、合流和有限筛选结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
 
+- **整数入口的投影集中度。** 将奇数入口按真实奇步间距赋权。在两个分母尺度假设下，[四点矩形证明](RECTANGLES.md) 把任一投影格的总权和全表格权平方和的指数上界各降低 0.0000004。第 382 组的无理性指数声明可提供这两个尺度。这项条件结果尚未降低轨道均值上界。
 - **99 个起点区间的有限界。** 若 $2^{71}\le n<2^{170}$，截至任意一次累计倍率低于 1 时轨道都未跌破起点，则此前所有奇输入 $y$ 的 $n/y$ 平均值严格小于 0.655489717716。重复照计，步数不限。[有限证明与验证程序](FINITE-CONTRACTION.md) 不依赖渐近假设。
 - **首次收缩的奇步数和总步数。** 对起点 $n\ge N$，在奇步数 $q\le64\lfloor\sqrt N\rfloor$ 范围内，若首次倍率低于 1 时仍未下降，则 $N=2^{71}$ 和 $2^{158}$ 两档分别只剩 584 和 586 对可能的步数。[有限筛选证明与逐行表](CROSSING-PAIRS.md) 允许重复状态。每一对的可实现性仍需另证。
 - **任意一次倍率收缩。** 只要轨道始终不低于起点 $n$，在累计倍率低于 1 的任意时刻，取此前每次奇输入 $y$ 的 $n/y$ 的平均值，重复照计。沿 $n\to\infty$ 的此类轨段，其上极限小于 0.694638325031。另接受第 382 组声明可得小于 0.602373640865。[加权路径的增长率](PRESSURE.md) 给出这两项上界，并说明只调整一个权重参数为何无法达到 0.60。
@@ -55,6 +56,7 @@ python checks/paired_blocks_replay.py
 python checks/weighted_phase.py
 python checks/late_contraction.py
 python checks/pressure.py
+python checks/rectangles.py
 python checks/finite_contraction.py
 python checks/crossing_pairs.py --check-table
 python checks/odd_runs.py
@@ -81,6 +83,8 @@ python checks/crossing_length_audit.py
 用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+Under two denominator scale assumptions, a [four-point rectangle argument](RECTANGLES.md) reduces the growth exponents in the bounds on the maximum cell weight and the sum of squared cell weights by 0.0000004. The table uses actual odd-step spacings. The irrationality exponent statement in OpenAI's group 382 would supply both scales. The bound on trajectory averages is unchanged.
 
 For $2^{71}\le n<2^{170}$, a [finite proof across 99 bands](FINITE-CONTRACTION.md) bounds the mean of $n/y$ over all odd inputs $y$ strictly below 0.655489717716 at any coefficient contraction before strict descent. Repetitions count, and the number of steps is unrestricted.
 
