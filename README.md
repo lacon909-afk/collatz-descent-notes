@@ -2,6 +2,7 @@
 
 这里整理了关于真实正整数轨道的严格下降、合流和有限筛选结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
 
+- **99 个起点区间的有限界。** 若 $2^{71}\le n<2^{170}$，截至任意一次累计倍率低于 1 时轨道都未跌破起点，则此前所有奇输入 $y$ 的 $n/y$ 平均值严格小于 0.655489717716。重复照计，步数不限。[有限证明与验证程序](FINITE-CONTRACTION.md) 不依赖渐近假设。
 - **首次收缩的奇步数和总步数。** 对起点 $n\ge N$，在奇步数 $q\le64\lfloor\sqrt N\rfloor$ 范围内，若首次倍率低于 1 时仍未下降，则 $N=2^{71}$ 和 $2^{158}$ 两档分别只剩 584 和 586 对可能的步数。[有限筛选证明与逐行表](CROSSING-PAIRS.md) 允许重复状态。每一对的可实现性仍需另证。
 - **任意一次倍率收缩。** 只要轨道始终不低于起点 $n$，在累计倍率低于 1 的任意时刻，取此前每次奇输入 $y$ 的 $n/y$ 的平均值，重复照计。沿 $n\to\infty$ 的此类轨段，其上极限小于 0.694852。另接受第 382 组声明可得小于 0.603654。[分块证明](LATE-CONTRACTION.md) 也给出累计对数修正的上界。
 - **连续奇步的段数。** 若累计倍率首次低于 1 时轨道仍不低于起点，$n\ge2^{71}$ 时至少有 109 段连续奇步，$n\ge2^{158}$ 时至少有 240 段。若终点严格高于起点，两档分别至少为 110、241 段。[奇数串下界与整数证书](ODD-RUNS.md) 允许任意奇偶排列，使用 Rhin 的显式估计。
@@ -53,6 +54,7 @@ python checks/paired_blocks.py
 python checks/paired_blocks_replay.py
 python checks/weighted_phase.py
 python checks/late_contraction.py
+python checks/finite_contraction.py
 python checks/crossing_pairs.py --check-table
 python checks/odd_runs.py
 python checks/run_subspace_audit.py
@@ -78,6 +80,8 @@ python checks/crossing_length_audit.py
 用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+For $2^{71}\le n<2^{170}$, a [finite proof across 99 bands](FINITE-CONTRACTION.md) bounds the mean of $n/y$ over all odd inputs $y$ strictly below 0.655489717716 at any coefficient contraction before strict descent. Repetitions count, and the number of steps is unrestricted.
 
 For starts $n\ge N$ with at most $64\lfloor\sqrt N\rfloor$ odd inputs at a first coefficient crossing without strict descent, a [finite sieve](CROSSING-PAIRS.md) leaves 584 candidate pairs of odd and total step counts for $N=2^{71}$ and 586 for $N=2^{158}$. The table allows repeated states. Realizability of the surviving pairs remains open.
 
