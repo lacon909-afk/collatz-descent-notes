@@ -17,7 +17,7 @@ $$
 
 | 采用的对数逼近结果 | $\limsup A_t$ 的严格上界 |
 |---|---:|
-| Bondareva、Luchin、Salikhov 的定理 1 | 0.694851548142 |
+| [两对数齐次间隔](TWO-LOGS.md) | 0.694851548142 |
 | 另接受 OpenAI 第 382 组的曲线周期域声明 | 0.603653062711 |
 
 $t$ 可以是首次收缩，也可以是任意晚的一次收缩，期间允许重复状态。无需限制 $q/n$。例如，落在 $[n,1.1n]$ 的奇输入所占比例至多为 $1.1A_t$，因此其上极限在两种假设下分别小于 0.764337 和 0.664019。这里没有给出具体的生效门槛，也没有证明这样的轨段存在或不存在。
@@ -130,7 +130,7 @@ $$
 
 ## 4. 外部输入、适用范围与复算
 
-- [Bondareva、Luchin、Salikhov，定理 1，印刷页 18](https://www.mathnet.ru/php/getFT.phtml?jrnid=cheb&option_lang=eng&paperid=619&what=fullt#page=4) 给出充分大高度时指数 $4.116201$ 的线性对数形式下界。取系数 $(s,-v,0)$。正差下若 $s\le2v$，高度至多 $2v$，否则差大于 $v\ln(4/3)$。有限例外吸收到 $c$，得到 (1) 的 $\nu=4.116201$。
+- [两对数齐次间隔](TWO-LOGS.md)以 Bondareva、Luchin、Salikhov 的构造和另行核验的参数给出 $|s\ln2-v\ln3|\ge(\ln2)\|v\log_2 3\|\gg v^{-4.116201}$，得到 (1) 的 $\nu=4.116201$。
 - [OpenAI 算术张量几何第 382 组](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) 的[无理性指数声明](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L59-L65)适用于曲线周期域内的实无理数。在乘法群上从 1 分别积分 $dx/x$ 至 2、3，故 $\lambda=\ln3/\ln2$ 属于该域，素因数唯一分解保证它无理。若接受该声明，对每个固定的 $\varepsilon>0$，充分大的 $v$ 及任意整数 $s$ 都有 $|\lambda-s/v|\ge v^{-2-\varepsilon}$。乘以 $v\ln2$，得到 $\nu=1+\varepsilon$。先固定 $\varepsilon$ 对同一族轨段取上极限，再令 $\varepsilon\downarrow0$，仅在 (4) 的右端取 $\kappa=1/2$。没有使用 $\nu=1$ 的一致下界。本仓库未重编完整 Lean 依赖链，第二行保留为条件推论。
 
 **与已有结果的关系。** [Hercher，定理 27 的证明](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.pdf#page=20) 对整圈按连续奇步的段落控制倒数和。[Weaver，rStation 224](https://rstation.ai/problems/collatz/papers/224) 研究首次失败及无重复轨段上的仿射余项。[Nikzad、Frinkle、Bagherzadeh 的预印本](https://hexagonmath.org/pdf/2611.00033v1#page=1) 对每个大于 1 的奇值只计一次时给出倒数和估计。这里每次出现都计入，控制的是按起点和奇输入数缩放的平均值。上述三篇的数值结论均未用作证明前提。

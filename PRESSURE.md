@@ -17,7 +17,7 @@ $$
 
 | 对数逼近输入 | 严格上界 $C$ |
 |---|---:|
-| Bondareva、Luchin、Salikhov 的定理 1 | **0.694638325031** |
+| [两对数齐次间隔](TWO-LOGS.md) | **0.694638325031** |
 | 另接受 OpenAI 第 382 组的无理性指数声明 | **0.602373640865** |
 
 这里没有给出开始生效的具体起点。轨段可含任意多次返回。证明沿用[任意收缩的分块法](LATE-CONTRACTION.md)，将固定长度的转移估计换成相位平均的对数增长率。第 5 节还给出**方法本身的限制**。即使取第二行的逼近指数，仅调整这一公式的单个权重参数也无法将上界降低到 0.60。这个限制不给实际轨道均值提供下界。
@@ -32,7 +32,7 @@ $$
 
 则 $q>(3c_\nu n)^\kappa$，同一奇值两次出现之间也至少隔这么多奇步。事实上，前者用 $0<D_t\le R_t<q/(3n)$，后者对两端相等的段落使用相同的乘积公式。又有 $0\le q^{-1}\sum n/y_i-3nR_t/q\le1/(6n)$。
 
-- [经典定理 1，印刷页 18](https://www.mathnet.ru/php/getFT.phtml?jrnid=cheb&option_lang=eng&paperid=619&what=fullt#page=4) 取整数系数 $(s,-v,0)$。当 $s\le2v$ 时高度至多为 $2v$，其余正差大于 $v\ln(4/3)$。有限例外并入常数。得到 $\nu=4.116201$。
+- [两对数齐次间隔](TWO-LOGS.md)证明 $|s\ln2-v\ln3|\ge(\ln2)\|v\lambda\|\gg v^{-4.116201}$。这里使用 Bondareva、Luchin、Salikhov 的构造和另行核验的参数，取 $\nu=4.116201$。
 - [OpenAI 第 382 组说明](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md)和[锁定版本的 Lean 命题](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L59-L65)给出曲线周期域内实无理数的无理性指数声明。沿乘法群上从 1 到 2、3 的路径积分 $dx/x$，两对数及其比值属于该域。素因数唯一分解保证 $\lambda$ 无理。若接受该声明，对每个固定 $\varepsilon>0$，充分大分母满足 $|\lambda-s/v|\ge v^{-2-\varepsilon}$，从而 $\nu=1+\varepsilon$。下文先固定 $\varepsilon$ 取上极限，再令其趋零。表中 $\kappa=1/2$ 只表示这一极限。没有使用 $\nu=1$ 的一致下界。本仓库没有重新编译完整 Lean 依赖链。
 
 按[分块证明第 1 至 2 节](LATE-CONTRACTION.md)，把奇输入分成长度 $r\asymp n^\kappa$ 且块内奇值互异的段。每段从 0 编号，以 $\tau_i$ 记相对奇输入时刻。置

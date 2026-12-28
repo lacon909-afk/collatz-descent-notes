@@ -8,6 +8,7 @@
 - **99 个起点区间的有限界。** 若 $2^{71}\le n<2^{170}$，截至任意一次累计倍率低于 1 时轨道都未跌破起点，则此前所有奇输入 $y$ 的 $n/y$ 平均值严格小于 0.655489717716。重复照计，步数不限。[有限证明与验证程序](FINITE-CONTRACTION.md) 不依赖渐近假设。
 - **首次收缩的奇步数和总步数。** 对起点 $n\ge N$，在奇步数 $q\le64\lfloor\sqrt N\rfloor$ 范围内，若首次倍率低于 1 时仍未下降，则 $N=2^{71}$ 和 $2^{158}$ 两档分别只剩 584 和 586 对可能的步数。[有限筛选证明与逐行表](CROSSING-PAIRS.md) 允许重复状态。每一对的可实现性仍需另证。
 - **单参数压力估计。** 对上述奇输入均值的上极限，使用经典对数逼近结果可得严格上界 0.694638325031。另接受第 382 组声明时，[单参数估计](PRESSURE.md) 给出 0.602373640865，并说明只调整此参数为何无法达到 0.60。
+- **经典两对数间隔的复核。** [独立推导与有理数证书](TWO-LOGS.md)比较了原论文印刷参数下的两个局部峰。改用另一组参数和实积分估计，证明上述经典界所需的 $\|d\log_2 3\|\gg d^{-4.116201}$。证明仅涉及齐次情形。
 - **连续奇步的段数。** 若累计倍率首次低于 1 时轨道仍不低于起点，$n\ge2^{71}$ 时至少有 109 段连续奇步，$n\ge2^{158}$ 时至少有 240 段。若终点严格高于起点，两档分别至少为 110、241 段。[奇数串下界与整数证书](ODD-RUNS.md) 允许任意奇偶排列，使用 Rhin 的显式估计。
 - **首次倍率收缩的截距。** 把此时的值写成 $3^q(n+W/3)/2^K$，其中 $q>0$ 为奇输入数。[初等估计](FIRST-INTERCEPT.md)证明 $q/n\to\infty$ 时 $W/q\to0$，允许重复。若 $n\ge32$ 且 $q\ge17n$，就有 $W/q<0.59$。若收缩后仍不低于起点，[加权相位证明](WEIGHTED-PHASE.md)给出经典渐近上界 $0.694852$。在本文首项的分母条件下，新的分块证明把 $\limsup W/q$ 压到 $0.598474468$ 以下。
 - **重复奇偶模式。** 若轨道先完整重复同一个非空奇偶模式至少两遍，再只走偶步直到累计倍率首次低于 1，那么同一步的轨道值严格小于起点。模式长度、排列和重复次数都没有上界。
@@ -58,6 +59,7 @@ python checks/paired_blocks_replay.py
 python checks/weighted_phase.py
 python checks/late_contraction.py
 python checks/pressure.py
+python checks/two_logs.py
 python checks/rectangles.py
 python checks/multiscale.py
 python checks/endpoint_forests.py
@@ -102,6 +104,8 @@ For $2^{71}\le n<2^{170}$, a [finite proof across 99 bands](FINITE-CONTRACTION.m
 For starts $n\ge N$ with at most $64\lfloor\sqrt N\rfloor$ odd inputs at a first coefficient crossing without strict descent, a [finite sieve](CROSSING-PAIRS.md) leaves 584 candidate pairs of odd and total step counts for $N=2^{71}$ and 586 for $N=2^{158}$. The table allows repeated states. Realizability of the surviving pairs remains open.
 
 The [one-parameter pressure estimate](PRESSURE.md) gives an upper bound of 0.694638325031 for this limsup using a classical Diophantine estimate. The group 382 assumption gives 0.602373640865 with that method. The same note proves a limitation of this one-parameter approach.
+
+The [two-logarithm note](TWO-LOGS.md) compares two competing maxima for the parameters printed by Bondareva, Luchin and Salikhov. A different parameter choice and a real integral estimate prove the homogeneous bound $\|d\log_2 3\|\gg d^{-4.116201}$ used here. The note includes a rational arithmetic certificate.
 
 If the orbit has not descended at its first finite coefficient crossing, it has at least 109 [maximal runs of odd steps](ODD-RUNS.md) for $n\ge2^{71}$ and at least 240 for $n\ge2^{158}$. A strict overshoot raises each lower bound by one. The proof uses Rhin's explicit bound and an integer certificate.
 

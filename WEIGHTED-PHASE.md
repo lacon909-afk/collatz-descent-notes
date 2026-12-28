@@ -13,7 +13,7 @@ $$
 | 外部输入 | 上界 | 适用范围 |
 |---|---:|---|
 | Rhin 的线性对数形式估计 | 0.714674 | 经典 |
-| Bondareva、Luchin、Salikhov 的定理 1 | **0.694852** | 经典 |
+| [两对数齐次间隔](TWO-LOGS.md) | **0.694852** | 经典 |
 | 另接受 OpenAI 第 382 组的曲线周期域逼近声明 | **0.603654** | 有条件 |
 
 这也限制了倍率能低于 1 多少，因为 $3n(e^\Lambda-1)\le W$。例如第二行排除了沿无界奇步数序列持续满足 $3n\Lambda/q\ge0.694852$ 的失败情形。表中没有给出具体生效门槛。第 2 节另给出可在有限长度直接代入的式子，不依赖这三项外部输入。
@@ -178,7 +178,7 @@ $$
 $$
 
 - [Rozier 与 Terracol，命题 6.3](https://arxiv.org/html/2502.00948v5#S6) 所引 Rhin 界可取 $\nu=13.3$。
-- [Bondareva、Luchin 与 Salikhov，定理 1，印刷页 18](https://www.mathnet.ru/php/getFT.phtml?jrnid=cheb&option_lang=eng&paperid=619&what=fullt#page=4) 对充分大的系数高度给出指数 $4.116201$。取系数 $(s,-v,0)$。当 $v\le s\le2v$ 时高度至多 $2v$，其余情形绝对值至少为 $v\ln(4/3)$。有限小高度由素因数唯一分解吸收到常数 $c$ 中。前一行也作同样处理。
+- [两对数齐次间隔](TWO-LOGS.md)以 Bondareva、Luchin、Salikhov 的构造和另行核验的参数给出 $|s\ln2-v\ln3|\ge(\ln2)\|v\log_2 3\|\gg v^{-4.116201}$。前一行的有限小高度由素因数唯一分解吸收到常数 $c$ 中。
 - **有条件的一行。** 采用 [OpenAI 第 382 组](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) 中[曲线周期域实无理数的无理性指数声明](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L59-L65)。在乘法群上对 $dx/x$ 从 1 分别积分至 2、3，故 $\lambda$ 属于该域，且由素因数唯一分解为无理数。详见[域的定义与引用范围](LOG-GAPS.md)。本文没有重编完整 Lean 依赖链或运行 Comparator。每个固定 $\varepsilon>0$ 都给出充分大 $v$ 下的 $|\lambda-s/v|\ge v^{-2-\varepsilon}$，故可用 $\nu=1+\varepsilon$。先对每个充分小的固定 $\varepsilon$ 推出 (5)，再令 $\varepsilon\downarrow0$。右端连续，允许在 **(5) 的数值计算** 中代入 $\kappa=1/2$，无需假定 (4) 在 $\nu=1$ 成立。
 
 ## 6. 复算与边界
