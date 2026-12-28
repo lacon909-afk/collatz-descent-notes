@@ -9,7 +9,7 @@
 - **首次收缩的奇步数和总步数。** 对起点 $n\ge N$，在奇步数 $q\le64\lfloor\sqrt N\rfloor$ 范围内，若首次倍率低于 1 时仍未下降，则 $N=2^{71}$ 和 $2^{158}$ 两档分别只剩 584 和 586 对可能的步数。[有限筛选证明与逐行表](CROSSING-PAIRS.md) 允许重复状态。每一对的可实现性仍需另证。
 - **单参数压力估计。** 对上述奇输入均值的上极限，使用经典对数逼近结果可得严格上界 0.694638325031。另接受第 382 组声明时，[单参数估计](PRESSURE.md) 给出 0.602373640865，并说明只调整此参数为何无法达到 0.60。
 - **连续奇步的段数。** 若累计倍率首次低于 1 时轨道仍不低于起点，$n\ge2^{71}$ 时至少有 109 段连续奇步，$n\ge2^{158}$ 时至少有 240 段。若终点严格高于起点，两档分别至少为 110、241 段。[奇数串下界与整数证书](ODD-RUNS.md) 允许任意奇偶排列，使用 Rhin 的显式估计。
-- **首次越线的截距上界。** 若累计倍率首次低于 1 时轨道仍不低于起点，把此时的值写成 $3^q(n+W/3)/2^K$，其中 $q$ 是前 $K$ 步的奇输入数。沿 $q\to\infty$ 的此类轨段，$\limsup W/q<0.694852$。另接受第 382 组的曲线周期域声明可得 $<0.603654$。[加权相位证明](WEIGHTED-PHASE.md) 允许状态重复，并给出不依赖这两项渐近估计的有限窗口不等式。
+- **首次倍率收缩的截距。** 把此时的值写成 $3^q(n+W/3)/2^K$，其中 $q>0$ 为奇输入数。[初等估计](FIRST-INTERCEPT.md)证明 $q/n\to\infty$ 时 $W/q\to0$，允许重复。若 $n\ge32$ 且 $q\ge17n$，就有 $W/q<0.59$。若收缩后仍不低于起点，[加权相位证明](WEIGHTED-PHASE.md)给出经典渐近上界 $0.694852$。在本文首项的分母条件下，新的分块证明把 $\limsup W/q$ 压到 $0.598474468$ 以下。
 - **重复奇偶模式。** 若轨道先完整重复同一个非空奇偶模式至少两遍，再只走偶步直到累计倍率首次低于 1，那么同一步的轨道值严格小于起点。模式长度、排列和重复次数都没有上界。
 - **有界数量的插入块。** 若增长段由 `110` 和 `1110` 任意拼接，`1110` 至多出现 20 次，且实际轨道随后只走偶步直到累计倍率首次低于 1，那么同一步严格下降。`110` 的个数没有上界。
 - **任意奇偶排列的切换下界。** 在累计倍率首次低于 1 的时刻，若轨道仍不低于起点 $n$，则对 $\ln\ln n\ge10000$ 的起点，输入的奇偶切换次数超过 $0.0275\ln n\,\ln\ln n$。这一充分门槛极大。[逐位切换证明](PARITY-SWITCHES.md) 另列出经典结果和采用新周期域声明时的渐近系数。
@@ -63,6 +63,7 @@ python checks/multiscale.py
 python checks/endpoint_forests.py
 python checks/shift_pairs.py
 python checks/layer_shifts.py
+python checks/first_intercept.py
 python checks/finite_contraction.py
 python checks/crossing_pairs.py --check-table
 python checks/odd_runs.py
@@ -104,7 +105,7 @@ The [one-parameter pressure estimate](PRESSURE.md) gives an upper bound of 0.694
 
 If the orbit has not descended at its first finite coefficient crossing, it has at least 109 [maximal runs of odd steps](ODD-RUNS.md) for $n\ge2^{71}$ and at least 240 for $n\ge2^{158}$. A strict overshoot raises each lower bound by one. The proof uses Rhin's explicit bound and an integer certificate.
 
-At a first coefficient crossing with no strict descent, write $x_K=3^q(n+W/3)/2^K$, where $q$ counts odd inputs. The [weighted phase bound](WEIGHTED-PHASE.md) gives $\limsup W/q<0.694852$ as $q$ grows, including repeated states. Assuming the curve-period approximation statement in OpenAI's group 382 improves the bound to $0.603654$. The note also gives a finite window inequality independent of both asymptotic inputs.
+At the first coefficient crossing write $x_K=3^q(n+W/3)/2^K$, where $q>0$ counts odd inputs. An [elementary estimate](FIRST-INTERCEPT.md) gives $W/q\to0$ as $q/n\to\infty$, including repeated states. For $n\ge32$ and $q\ge17n$ it gives $W/q<0.59$. If $x_K\ge n$, the [weighted phase bound](WEIGHTED-PHASE.md) gives $\limsup W/q<0.694852$ as $n$ grows. Under the same denominator condition used for the odd-input average above, the new block argument gives $\limsup W/q<0.598474468$.
 
 Suppose the orbit is still at or above its starting value at the first coefficient crossing. With no restriction on the parity word, [parity changes](PARITY-SWITCHES.md) exceed $0.0275\ln n\,\ln\ln n$ when $\ln\ln n\ge10000$. For growth words built from `110` and `1110` followed by the shortest even tail to the crossing, [changes of block type](BLOCK-SWITCHES.md) number at least $0.06\ln n\,\ln\ln n$ when $\ln\ln n\ge3603$. Both thresholds are extremely large. A [qualitative proof](RUN-SUBSPACE.md) uses the classical subspace theorem.
 
