@@ -2,6 +2,7 @@
 
 这里整理了关于真实正整数轨道的严格下降、合流和有限筛选结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
 
+- **同一轨段上的无环性。** 对 $41\le n\le797161$，在全程不低于 $n$ 的奇轨段中，取入口在 $[n,3n)$、长度相同的窗口。首尾各取至少 7 个间距，两端等长且不重叠，所得词对组成的简单二部图无环。若分别固定两端间距和，门槛降到 5。[有限证明与两个临界反例](ENDPOINT-FORESTS.md) 给出完整复算。
 - **整数入口的投影集中度。** 将奇数入口按真实奇步间距赋权。[连续尺度的四角限制](MULTISCALE.md) 调整了[前篇](RECTANGLES.md)的辅助分母尺度，将单格总权和格权平方和的指数节省从 0.0000004 提高到 **0.000507**。若接受第 382 组的无理性指数声明，所需分母条件对全部充分增长的高度成立。真实轨道的均值上界仍未改变。
 - **99 个起点区间的有限界。** 若 $2^{71}\le n<2^{170}$，截至任意一次累计倍率低于 1 时轨道都未跌破起点，则此前所有奇输入 $y$ 的 $n/y$ 平均值严格小于 0.655489717716。重复照计，步数不限。[有限证明与验证程序](FINITE-CONTRACTION.md) 不依赖渐近假设。
 - **首次收缩的奇步数和总步数。** 对起点 $n\ge N$，在奇步数 $q\le64\lfloor\sqrt N\rfloor$ 范围内，若首次倍率低于 1 时仍未下降，则 $N=2^{71}$ 和 $2^{158}$ 两档分别只剩 584 和 586 对可能的步数。[有限筛选证明与逐行表](CROSSING-PAIRS.md) 允许重复状态。每一对的可实现性仍需另证。
@@ -58,6 +59,7 @@ python checks/late_contraction.py
 python checks/pressure.py
 python checks/rectangles.py
 python checks/multiscale.py
+python checks/endpoint_forests.py
 python checks/finite_contraction.py
 python checks/crossing_pairs.py --check-table
 python checks/odd_runs.py
@@ -84,6 +86,8 @@ python checks/crossing_length_audit.py
 用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+The [endpoint forest certificate](ENDPOINT-FORESTS.md) covers $41\le n\le797161$. On a single odd orbit segment staying at or above $n$, take windows of any common length starting in $[n,3n)$. Join the first and last $r$ odd-step gaps as two words in a simple bipartite graph, with no overlap between the two ends. The graph is a forest for $r\ge7$, or for $r\ge5$ if the two gap sums are fixed separately. Explicit four-cycles show that both thresholds are sharp in this finite range.
 
 The [multiscale rectangle argument](MULTISCALE.md) changes the auxiliary denominator scale in the [earlier proof](RECTANGLES.md). It improves the exponent saving from 0.0000004 to **0.000507** for both the maximum cell weight and the sum of squared cell weights. The table uses actual odd-step spacings. The irrationality exponent statement in OpenAI's group 382 would supply the required denominators. The bound on trajectory averages is unchanged.
 
