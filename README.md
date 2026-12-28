@@ -2,7 +2,7 @@
 
 这里整理了关于真实正整数轨道的严格下降、合流和有限筛选结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
 
-- **奇输入均值低于 0.60 的条件界。** 在首次严格下穿前，取任意一次累计倍率低于 1 的时刻，计算此前所有奇输入 $y$ 的 $n/y$ 平均值，重复照计。[固定平移对估计](SHIFT-PAIRS.md) 给出沿 $n\to\infty$ 的上极限严格小于 **0.599948900880**。对全部高度使用 $\log_2 3$ 的无理性指数为 2 这一假设，可由第 382 组声明推出。在收敛分母 $Q$ 对应的 $[Q^2/16,Q^2/4]$ 区间的并集上，无须这个假设。
+- **奇输入均值低于 0.60 的条件界。** 在首次严格下穿前，取任意一次累计倍率低于 1 的时刻，计算此前所有奇输入 $y$ 的 $n/y$ 平均值，重复照计。[固定平移对估计](SHIFT-PAIRS.md) 结合[分层截止频率](LAYER-SHIFTS.md)，给出沿 $n\to\infty$ 的上极限严格小于 **0.598474468**。对全部高度使用 $\log_2 3$ 的无理性指数为 2 这一假设，可由第 382 组声明推出。在收敛分母 $Q$ 对应的 $[Q^2/16,4Q^2]$ 区间的并集上，无须这个假设。
 - **同一轨段上的无环性。** 对 $41\le n\le797161$，在全程不低于 $n$ 的奇轨段中，取入口在 $[n,3n)$、长度相同的窗口。首尾各取至少 7 个间距，两端等长且不重叠，所得词对组成的简单二部图无环。若分别固定两端间距和，门槛降到 5。[有限证明与两个临界反例](ENDPOINT-FORESTS.md) 给出完整复算。
 - **整数入口的投影集中度。** 将奇数入口按真实奇步间距赋权。[连续尺度的四角限制](MULTISCALE.md) 调整了[前篇](RECTANGLES.md)的辅助分母尺度，将单格总权和格权平方和的指数节省从 0.0000004 提高到 **0.000507**。若接受第 382 组的无理性指数声明，所需分母条件对全部充分增长的高度成立。这项估计针对整张入口表。
 - **99 个起点区间的有限界。** 若 $2^{71}\le n<2^{170}$，截至任意一次累计倍率低于 1 时轨道都未跌破起点，则此前所有奇输入 $y$ 的 $n/y$ 平均值严格小于 0.655489717716。重复照计，步数不限。[有限证明与验证程序](FINITE-CONTRACTION.md) 不依赖渐近假设。
@@ -62,6 +62,7 @@ python checks/rectangles.py
 python checks/multiscale.py
 python checks/endpoint_forests.py
 python checks/shift_pairs.py
+python checks/layer_shifts.py
 python checks/finite_contraction.py
 python checks/crossing_pairs.py --check-table
 python checks/odd_runs.py
@@ -89,7 +90,7 @@ python checks/crossing_length_audit.py
 
 ## English summary
 
-The [fixed-shift pair estimate](SHIFT-PAIRS.md) bounds the limsup of the average of $n/y$ over odd inputs before any coefficient contraction that precedes strict descent. Repeated visits count. The bound is strictly below **0.599948900880** as $n\to\infty$, assuming irrationality exponent 2 for $\log_2 3$ as implied by the statement in OpenAI's group 382. The same bound holds without this assumption along the union of $[Q^2/16,Q^2/4]$ over convergent denominators $Q$ of $\log_2 3$.
+The [fixed-shift pair estimate](SHIFT-PAIRS.md) with a [layer-dependent Fourier cutoff](LAYER-SHIFTS.md) bounds the limsup of the average of $n/y$ over odd inputs before any coefficient contraction that precedes strict descent. Repeated visits count. The bound is strictly below **0.598474468** as $n\to\infty$, assuming irrationality exponent 2 for $\log_2 3$ as implied by the statement in OpenAI's group 382. The same bound holds without this assumption along the union of $[Q^2/16,4Q^2]$ over convergent denominators $Q$ of $\log_2 3$.
 
 The [endpoint forest certificate](ENDPOINT-FORESTS.md) covers $41\le n\le797161$. On a single odd orbit segment staying at or above $n$, take windows of any common length starting in $[n,3n)$. Join the first and last $r$ odd-step gaps as two words in a simple bipartite graph, with no overlap between the two ends. The graph is a forest for $r\ge7$, or for $r\ge5$ if the two gap sums are fixed separately. Explicit four-cycles show that both thresholds are sharp in this finite range.
 
