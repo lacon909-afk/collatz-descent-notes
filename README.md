@@ -2,6 +2,7 @@
 
 这里整理了关于真实正整数轨道的严格下降、合流和有限筛选结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
 
+- **看完整段再选素数。** 令 $T=q/(1+\sum_{i<q}1/\ln y_i)\to\infty$。对任意一组 $o(\ln T/\ln\ln T)$ 个素数，计入 $y_i$ 和 $3y_i+2$ 中的全部幂次，除以 $\ln y_i$ 后的平均对数贡献一致趋零。这一组可以按整段数据选出。[按段选择的证明和整数检查](SEGMENT-PRIMES.md)使用经典定量子空间定理。
 - **固定素数的全部幂次。** 在越来越长、每个固定高度以下的访问占比趋零的真实奇轨段上，预先选定任意有限素数集。它在 $y_i$ 和 $3y_i+2$ 中的全部幂次所贡献的对数，除以 $\ln y_i$ 后按位置平均趋于零。[经典证明与一般仿射式分类](FIXED-PRIMES.md) 还说明了为什么 $3y_i+1$ 计入素数 2 时可达 1。
 - **固定距离的最大公因数。** 在越来越长、每个固定高度以下的访问占比趋零的真实奇轨段上，固定 $r\ge1$，$\ln\gcd(y_i,y_{i+r})/\ln y_i$ 按位置的平均趋于零。[经典子空间定理证明](SPARSE-GCD.md) 去掉了这一结论对截断 Vojta 不等式的依赖，并给出把后项换成固定多项式时的间距词频率公式。
 - **固定间距的精确极值。** 给定连续奇输入之间每次除以 2 的次数，可以精确计算[射影高度损失的上确界](FIXED-GAPS.md)，也能求出保证整条等差数列达到最大公因子的最小步长。对 $\ell\ge3$ 个奇输入，用末次间距之前的累计除二次数乘 $\ln2$ 来估计高度损失，最小统一系数为 $\lfloor\ell^2/4\rfloor$。这些是无条件的算术结论。
@@ -97,6 +98,7 @@ python checks/shared_primes.py
 python checks/fixed_gaps.py
 python checks/sparse_gcd.py
 python checks/fixed_primes.py
+python checks/segment_primes.py
 ```
 
 完整命题、解析证明与外部定理依赖见 [Proof notes](PROOFS.md)。
@@ -104,6 +106,8 @@ python checks/fixed_primes.py
 用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+The prime set may also be chosen **after observing the entire segment**. Write $T=q/(1+\sum_{i<q}1/\ln y_i)\to\infty$. The mean contribution below tends uniformly to zero for sets of size $o(\ln T/\ln\ln T)$, with the same set used at every position. [Segment-dependent primes](SEGMENT-PRIMES.md) gives the proof and a worked example.
 
 For every fixed finite set of primes, count their full multiplicities in $y_i$ and $3y_i+2$. On long odd segments with a vanishing fraction of visits below each fixed bound, the mean of their log contribution divided by $\ln y_i$ tends to zero. [A classical proof and sharp classification for affine forms](FIXED-PRIMES.md) also explain the exceptional role of 2 in $3y_i+1$.
 

@@ -93,9 +93,9 @@ $$
 
 事实上，乘积的 $D_S$ 等于 $D_S(3)+D_S(y_i)+\mathbf1_{\{2\in S\}}e_i\ln2+D_S(y_{i+1})+D_S(Z_i)$。由 $h_{i+1}\le h_i+\ln2$，后继项改用前项分母只多一个有界因子。再用 $e_i\ln2=h_i-h_{i+1}+\ln(3+1/y_i)$，其余有界误差平均为 $O(J/q)$。
 
-[OpenAI 第 385 组预印本对中心项的权重定义](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L12064-L12077) 给每个 $p^m\parallel N_i$ 附加指数 $w_m$，当 $m\le2$ 时为零，当 $m\ge3$ 时为 $3.09+1.801(m-3)$。因为 $0\le w_m\le1.801m$ 且 $w_m-1.801m$ 一致有界，式 (5) 的第一项换成 $\sum_{p\in S}w_{v_p(N_i)}\ln p/h_i$、第二项乘以 $1.801$，结论仍成立。此处只借用权重定义。
+[OpenAI 第 385 组预印本对中心项的权重定义](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L12985-L12994) 给每个 $p^m\parallel N_i$ 附加指数 $w_m$，当 $m\le2$ 时为零，当 $m\ge3$ 时为 $3.09+1.801(m-3)$。因为 $0\le w_m\le1.801m$ 且 $w_m-1.801m$ 一致有界，式 (5) 的第一项换成 $\sum_{p\in S}w_{v_p(N_i)}\ln p/h_i$、第二项乘以 $1.801$，结论仍成立。此处只借用权重定义。
 
-固定素数集不能随段增长。令 $P(z)=\prod_{v_p(z)=1}p$，取任意固定 $P_0\ge3$。在 $\ln(Z_i/P(Z_i))$ 中删去所有 $p\le P_0$ 的贡献，归一化平均只改变 $o(1)$。因此要无条件控制全部重复素因子，仍须控制
+本文的证明要求预先固定素数集。[按段选择素数的加强结果](SEGMENT-PRIMES.md)另用定量子空间定理，允许所选集合随段缓慢增长。令 $P(z)=\prod_{v_p(z)=1}p$，取任意固定 $P_0\ge3$。在 $\ln(Z_i/P(Z_i))$ 中删去所有 $p\le P_0$ 的贡献，归一化平均只改变 $o(1)$。因此要无条件控制全部重复素因子，仍须控制
 
 $$
  \frac1q\sum_{i<q}\frac1{h_i}
