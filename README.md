@@ -2,6 +2,7 @@
 
 这里整理了关于真实正整数轨道的严格下降、合流和有限筛选结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
 
+- **固定素数的全部幂次。** 在越来越长、每个固定高度以下的访问占比趋零的真实奇轨段上，预先选定任意有限素数集。它在 $y_i$ 和 $3y_i+2$ 中的全部幂次所贡献的对数，除以 $\ln y_i$ 后按位置平均趋于零。[经典证明与一般仿射式分类](FIXED-PRIMES.md) 还说明了为什么 $3y_i+1$ 计入素数 2 时可达 1。
 - **固定距离的最大公因数。** 在越来越长、每个固定高度以下的访问占比趋零的真实奇轨段上，固定 $r\ge1$，$\ln\gcd(y_i,y_{i+r})/\ln y_i$ 按位置的平均趋于零。[经典子空间定理证明](SPARSE-GCD.md) 去掉了这一结论对截断 Vojta 不等式的依赖，并给出把后项换成固定多项式时的间距词频率公式。
 - **固定间距的精确极值。** 给定连续奇输入之间每次除以 2 的次数，可以精确计算[射影高度损失的上确界](FIXED-GAPS.md)，也能求出保证整条等差数列达到最大公因子的最小步长。对 $\ell\ge3$ 个奇输入，用末次间距之前的累计除二次数乘 $\ln2$ 来估计高度损失，最小统一系数为 $\lfloor\ell^2/4\rfloor$。这些是无条件的算术结论。
 - **长轨段上多数奇输入的一次素因子。** 假设第 383 组预印本的截断 Vojta 不等式成立。对越来越长的真实奇轨段，若每个固定高度以下的访问占比都趋零，则对每个固定 $\xi>0$，除占比趋零的位置外，每个奇输入 $y$ 中恰出现一次的大于 3 的素因子之积都超过 $y^{1-\xi}$。[按访问次数的条件证明](ODD-VISITS.md) 允许换起点和重复访问。[固定间距的加强](SHARED-PRIMES.md) 表明，对任意固定 $s$，即使再删去随后 $s$ 个奇输入中出现的素数，结论仍成立。
@@ -95,6 +96,7 @@ python checks/odd_visits.py
 python checks/shared_primes.py
 python checks/fixed_gaps.py
 python checks/sparse_gcd.py
+python checks/fixed_primes.py
 ```
 
 完整命题、解析证明与外部定理依赖见 [Proof notes](PROOFS.md)。
@@ -102,6 +104,8 @@ python checks/sparse_gcd.py
 用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+For every fixed finite set of primes, count their full multiplicities in $y_i$ and $3y_i+2$. On long odd segments with a vanishing fraction of visits below each fixed bound, the mean of their log contribution divided by $\ln y_i$ tends to zero. [A classical proof and sharp classification for affine forms](FIXED-PRIMES.md) also explain the exceptional role of 2 in $3y_i+1$.
 
 For each fixed lag $r\ge1$, the mean of $\ln\gcd(y_i,y_{i+r})/\ln y_i$ tends to zero on long odd segments where the fraction of visits below every fixed bound tends to zero. [A proof using the classical Subspace Theorem](SPARSE-GCD.md) removes the truncated Vojta assumption for this gcd estimate. It also gives a frequency formula for polynomials in subsequent odd inputs.
 
