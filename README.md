@@ -2,6 +2,7 @@
 
 这里整理了关于真实正整数轨道的严格下降、合流和有限筛选结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
 
+- **固定间距的精确极值。** 给定连续奇输入之间每次除以 2 的次数，可以精确计算[射影高度损失的上确界](FIXED-GAPS.md)，也能求出保证整条等差数列达到最大公因子的最小步长。对 $\ell\ge3$ 个奇输入，用末次间距之前的累计除二次数乘 $\ln2$ 来估计高度损失，最小统一系数为 $\lfloor\ell^2/4\rfloor$。这些是无条件的算术结论。
 - **长轨段上多数奇输入的一次素因子。** 假设第 383 组预印本的截断 Vojta 不等式成立。对越来越长的真实奇轨段，若每个固定高度以下的访问占比都趋零，则对每个固定 $\xi>0$，除占比趋零的位置外，每个奇输入 $y$ 中恰出现一次的大于 3 的素因子之积都超过 $y^{1-\xi}$。[按访问次数的条件证明](ODD-VISITS.md) 允许换起点和重复访问。[固定间距的加强](SHARED-PRIMES.md) 表明，对任意固定 $s$，即使再删去随后 $s$ 个奇输入中出现的素数，结论仍成立。
 - **每个位置的公因子与整份素幂。** 在正周期上，若 $\Delta=|2^k-3^a|>1$，每个轨道值 $x$ 都满足 $\gcd(x,\Delta)<\Delta^{37/100}$。对首尾相差至多 4 的轨段，$k\ge24728$ 也足够。[逐点证明与奇输入平均](GAP-FACTORS.md) 还估计了遇到共同素因子时扣掉它在 $\Delta$ 中全部幂次的损失。两项结论均无需 abc。
 - **两种素因子平均。** 让轨段长度和最低点同时趋于无穷，仍可使重复素因子造成的对数缺损占比下极限至少为 $1/7$。[五步构造与平均估计](PRIME-MEANS.md) 用整数恒等式给出这个反例，并单独讨论假设 abc 时固定轨道前缀和高周期整圈的结论。
@@ -91,6 +92,7 @@ python checks/anchor_inverse_audit.py
 python checks/crossing_length_audit.py
 python checks/odd_visits.py
 python checks/shared_primes.py
+python checks/fixed_gaps.py
 ```
 
 完整命题、解析证明与外部定理依赖见 [Proof notes](PROOFS.md)。
@@ -98,6 +100,8 @@ python checks/shared_primes.py
 用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+For prescribed gaps between consecutive odd inputs, [the exact projective height loss](FIXED-GAPS.md) has a computable supremum. We also determine the least step of an arithmetic progression on which the coordinate gcd is maximal for all sufficiently large starts. Both results are unconditional.
 
 Assuming the truncated Vojta inequality in OpenAI's group 383, consider long segments of odd inputs on which the fraction of visits below each fixed bound tends to zero. For any fixed number of subsequent odd inputs, [primes occurring once at the current input](ODD-VISITS.md) and [absent from all those subsequent inputs](SHARED-PRIMES.md) account for a fraction tending to one of its log height, averaged equally over visits. This is a conditional result and gives no descent criterion on its own.
 
