@@ -130,7 +130,7 @@ $$
 
 因 $A\le\ln\Delta\le H$，先令 $H\to\infty$ 再令 $\varepsilon\downarrow0$ 得 $A/H\to1$。周期中 $\Lambda>0$，由 (2) 和 $C_i^\circ>0$ 即知，故 $H=t\ln2$。取全部满足 $L_i\ge\delta A$ 的位置作 $I$。式 (5) 给 $m\le9B/(8A\delta^3)$。在 $q\to\infty$ 的周期族中取 $\delta=q^{-1/4}$ 就得到开头的条件推论。这里按给定长度重新计算 $\Delta,W$，即使同一周期绕多圈也一样。
 
-[OpenAI 第 383 组预印本的定理 A](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L112-L132) 还给出一种显式阈值。记 $T_0(s)=s$，$T_{j+1}(s)=2^{T_j(s)}$。若采用这一输入，取 $\varepsilon=1/1000$ 且
+[OpenAI 第 383 组预印本的定理 A](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L118-L137) 还给出一种显式阈值。记 $T_0(s)=s$，$T_{j+1}(s)=2^{T_j(s)}$。若采用这一输入，取 $\varepsilon=1/1000$ 且
 
 $$
  M>\max\{T_6(1001\cdot10^{15}),6^{1500}\},
@@ -140,11 +140,11 @@ $$
 
 ## 4. 另一条限制允许素数出现两次
 
-本节另用 [OpenAI 第 385 组预印本的素因子重数界](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L125-L149)。两篇预印本均作为外部输入，本文没有重新验证其全部证明。
+本节另用 [OpenAI 第 385 组预印本的素因子重数界](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L130-L156)。两篇预印本均作为外部输入，本文没有重新验证其全部证明。
 
 **推论。** 任意 $t,q\ge3$，$|2^t-3^q|$ 和 $2^t+3^q$ 各自都有某个素因子 $p\ge5$ 的指数为 1 或 2。允许指数 2 是必要的，例如 $|2^5-3^4|=7^2$。
 
-令 $V=|2^t\pm3^q|$。若 $V$ 的每个素因子都至少出现三次，三项 $2^t,\ \pm3^q,\ -(2^t\pm3^q)$ 就是两两互素的三重满整数，和为零。对前两项应用上述界，它们的乘积没有任何 $p\ge5$，所以 $M'=\max(2^t,3^q,V)<2^{65}$。这部分只剩 $3\le t\le64,\ 3\le q\le41$。下文的独立整数检查覆盖 2418 个差和 2412 个和，均不三重满。也可以直接采用同稿的[一般推论](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L2810-L2814)。
+令 $V=|2^t\pm3^q|$。若 $V$ 的每个素因子都至少出现三次，三项 $2^t,\ \pm3^q,\ -(2^t\pm3^q)$ 就是两两互素的三重满整数，和为零。对前两项应用上述界，它们的乘积没有任何 $p\ge5$，所以 $M'=\max(2^t,3^q,V)<2^{65}$。这部分只剩 $3\le t\le64,\ 3\le q\le41$。下文的独立整数检查覆盖 2418 个差和 2412 个和，均不三重满。也可以直接采用同稿的[一般推论](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex#L3014-L3018)。
 
 若另有 $t=2^r a,\ q=2^r b$，其中 $a,b\ge3$，写 $U_0=2^a,\ V_0=3^b$，则
 
