@@ -2,6 +2,7 @@
 
 这里整理了关于真实正整数轨道的严格下降、合流和有限筛选结果及其复算程序。本文采用快捷步，奇数走 $(3x+1)/2$，偶数走 $x/2$。起点取 $n\ge2$。经过 $k$ 步且其中有 $a$ 个奇输入时，累计倍率为 $3^a/2^k$。
 
+- **过去两行能删光五格的独有素因子吗？** 可以。对相邻奇输入 $y,z$ 和 $3y-1,3y+2,6y+1$，即使连续六个奇输入都超过任意给定下界，五格中各自恰一次的素数 $p>3$ 也可能全部在过去两行出现，且没有一个在各自未来两行出现。[构造、四行最小入口与整数复算](EDGE-PRIMES.md)还在第 385 组预印本假设下，给出长轨段的例外边数上界。
 - **高奇轨段上两个缩放值能隔多近？** 若所有奇输入均不低于 $2^{71}$，两项分别乘非负次的 2 幂后相差至多 2，则两项至少相隔 72,057,431,991 个奇步。若首项不被 3 整除，半径不超过 36,028,715,995 的窗口都无法缩放出连续三数。[证明与有理区间证书](HIGH-WINDOWS.md)还给出首项修正和周期推论。
 - **缩放三个奇输入能否得到连续三数？** 在 $q$ 个互异的连续奇输入中，允许各项分别乘 $2^u3^v$，其中 $u,v$ 为任意整数。半径取 $\lfloor q^{0.2036}\rfloor$ 时，能在窗口内选出三项并缩放为连续正整数的中心只有 $o(q)$ 个。对指数坐标不共线的情形，半径可取 $\lfloor\sqrt q\rfloor$。[证明与三份整数复算](SCALED-TRIPLES.md)给出计数上界和实际命中样例。
 - **连续三数中的独有素因子（有条件）。** 假设第 385 组预印本的三项乘积下界成立。若真实长奇轨段中低位访问稀少、平均除二次数有界，几乎每行的 $8y_i+3,8y_i+4,8y_i+5$ 至少有一项，其恰出现一次且避开窗口其余各格的素数乘积超过该项的 $1/36$ 次幂。[证明与两份整数复算](TRIPLETS.md)给出例外行数上界，也允许每行的组数与双侧半径同时增长。
@@ -120,6 +121,8 @@ python checks/perfect_powers.py
 用 `python checks/entry_phase_audit.py --native` 复算前 524,288 步内仅剩一种可能的结论，需要 `g++`。单独复算 262,144 步的排除可用 `python checks/entry_clock_audit.py --native --steps 262144`。
 
 ## English summary
+
+For consecutive odd inputs $y,z$, consider $y,z,3y-1,3y+2,6y+1$. On arbitrarily high six-row segments, all five cells can have simple prime factors above 3, with every such prime also dividing a cell in the preceding two rows and none dividing any cell in the following two rows of its own window. [Edge primes](EDGE-PRIMES.md) gives an unconditional construction, two certified minima for four rows and a conditional bound on exceptional edges along long segments.
 
 On an odd segment with all inputs at least $2^{71}$, two inputs that differ by at most 2 after independent multiplication by nonnegative powers of 2 must be at least 72,057,431,991 odd steps apart. [High windows](HIGH-WINDOWS.md) gives a rational certificate, a consequence for consecutive triples and the correction for an initial multiple of 3.
 
